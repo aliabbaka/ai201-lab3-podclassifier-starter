@@ -33,7 +33,7 @@ all labeled training examples, and the new episode description to classify.
 
 **Task instruction (what should the LLM know about the task?):**
 
-```
+
 You are classifying podcast episodes by their format. Classify the episode
 into exactly one of these four labels:
 
@@ -46,7 +46,7 @@ into exactly one of these four labels:
   audio, reporting — with a clear narrative arc
 
 Return only the label and your reasoning. Do not explain the taxonomy.
-```
+
 
 ---
 

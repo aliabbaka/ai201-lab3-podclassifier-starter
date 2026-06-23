@@ -39,6 +39,7 @@ def load_labeled_examples() -> list[dict]:
 
 
 def build_few_shot_prompt(labeled_examples: list[dict], description: str) -> str:
+
     """
     Build a few-shot classification prompt using the student's labeled training examples.
 
@@ -55,7 +56,12 @@ def build_few_shot_prompt(labeled_examples: list[dict], description: str) -> str
 
     Before writing code, complete specs/classifier-spec.md.
     """
-    return ""
+
+    prompt = f"Classify the following podcast episode description into one of these labels: {VALID_LABELS}\n\n"
+    for example in labeled_examples:
+        prompt += f"Title: {example['title']}\nDescription: {example['description']}\nLabel: {example['label']}\n\n"
+    prompt += f"Title: {description['title']}\nDescription: {description['description']}\nLabel: "
+    return prompt
 
 
 def classify_episode(description: str, labeled_examples: list[dict]) -> dict:
@@ -76,6 +82,18 @@ def classify_episode(description: str, labeled_examples: list[dict]) -> dict:
 
     Before writing code, complete specs/classifier-spec.md.
     """
+    prompt = build_few_shot_prompt(labeled_examples, description)
+    response = _client.chat.completions.create(
+        model=LLM_MODEL,
+        messages=[
+            {"role": "user", "content": prompt}
+        ]
+    )
+
+    # TODO — Milestone 2: Parse the response
+    label = None
+    reasoning = "Classifier not yet implemented. Complete Milestone 2."
+
     return {
         "label": None,
         "reasoning": "Classifier not yet implemented. Complete Milestone 2.",
